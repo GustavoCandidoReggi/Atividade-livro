@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "129616966390",
+    "project_id": "ds-senai-12",
+    "storage_bucket": "ds-senai-12.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:129616966390:android:bdbb5f3c3f021deaea72d7",
+        "android_client_info": {
+          "package_name": "com.gustavoreggi.atvlivros"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGVJg8vCEcranuSYEV0VDoKHzdWYoMEaM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:129616966390:android:e5cafe55f97b8927ea72d7",
+        "android_client_info": {
+          "package_name": "com.gustavoreggi.tarefafirebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGVJg8vCEcranuSYEV0VDoKHzdWYoMEaM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

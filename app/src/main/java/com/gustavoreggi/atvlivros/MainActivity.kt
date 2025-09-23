@@ -15,9 +15,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.gustavoreggi.atvlivros.ui.theme.AtvLivrosTheme
+import com.gustavoreggi.atvlivros.view.Cadastro
 import com.gustavoreggi.atvlivros.view.CadastroLivro
 import com.gustavoreggi.atvlivros.view.DetalheLivro
 import com.gustavoreggi.atvlivros.view.ListaLivro
+import com.gustavoreggi.atvlivros.view.Login
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,7 +28,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             AtvLivrosTheme {
                 val navControuller = rememberNavController()
-                NavHost(navControuller, startDestination = "CadastroLivros") {
+                NavHost(navControuller, startDestination = "LoginPerfil") {
+                    composable(route = "LoginPerfil") {
+                        Login(navControuller)
+                    }
+                    composable(route = "CadastroLogin") {
+                        Cadastro(navControuller)
+                    }
                     composable(route = "CadastroLivros") {
                         CadastroLivro(navControuller)
                     }

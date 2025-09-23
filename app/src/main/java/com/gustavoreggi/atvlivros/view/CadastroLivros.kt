@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Button
@@ -34,9 +35,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.gustavoreggi.atvlivros.datasource.DataSource
+import com.gustavoreggi.atvlivros.datasource.autenticacao
 import com.gustavoreggi.atvlivros.ui.theme.Purple40
 import kotlinx.coroutines.launch
 
@@ -51,6 +54,8 @@ fun CadastroLivro(navController: NavController) {
 
     val dataSource = DataSource()
 
+    var Auth = autenticacao()
+
     var DrawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
 
@@ -59,12 +64,34 @@ fun CadastroLivro(navController: NavController) {
         drawerState = DrawerState,
         drawerContent = {
             ModalDrawerSheet {
-                Text(text = "menu do App de livros", modifier = Modifier.padding(16.dp))
+                Text(text = "Perfil", modifier = Modifier.padding(20.dp),fontWeight = FontWeight.Bold)
+
+                NavigationDrawerItem(
+                    label = { Text(Auth.user?.email.toString()) },
+                    selected = false,
+                    onClick = { }
+                )
+
+                NavigationDrawerItem(
+                    label = { Text( "Logout") },
+                    selected = false,
+                    icon = { Icon(Icons.Default.Close, contentDescription = "")} ,
+                    onClick = {
+                        Auth.logout()
+                        navController.navigate("LoginPerfil")
+                    }
+                )
+
                 HorizontalDivider()
+
+                Text(text = "Menu do App de Livros", modifier = Modifier.padding(20.dp),fontWeight = FontWeight.Bold)
+
+
+
                 NavigationDrawerItem(
                     label = {Text(text = "Lista de Livros")},
                     selected = false,
-                    onClick = {navController.navigate("ListaLivros")}
+                    onClick = {navController.navigate("Listalivros")}
                 )
                 NavigationDrawerItem(
                     label = {Text(text = "Cadastro de Livros")},

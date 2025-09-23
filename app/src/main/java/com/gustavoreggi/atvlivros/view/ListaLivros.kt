@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Menu
@@ -42,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.gustavoreggi.atvlivros.datasource.DataSource
+import com.gustavoreggi.atvlivros.datasource.autenticacao
 import com.gustavoreggi.atvlivros.ui.theme.Purple40
 import kotlinx.coroutines.launch
 
@@ -52,6 +54,7 @@ fun ListaLivro(navController: NavController) {
     var listaLivros by remember { mutableStateOf(listOf<Map<String, Any>>()) }
     var mensagem by remember { mutableStateOf("") }
     var scope = rememberCoroutineScope()
+    var Auth = autenticacao()
 
     var DrawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
@@ -70,9 +73,29 @@ fun ListaLivro(navController: NavController) {
         drawerState = DrawerState,
         drawerContent = {
             ModalDrawerSheet {
-                Text(text = "menu do App de Livros", modifier = Modifier.padding(16.dp))
+
+                Text(text = "Perfil", modifier = Modifier.padding(20.dp),fontWeight = FontWeight.Bold)
+
+                NavigationDrawerItem(
+                    label = { Text(Auth.user?.email.toString()) },
+                    selected = false,
+                    onClick = { }
+                )
+
+                NavigationDrawerItem(
+                    label = { Text( "Logout") },
+                    selected = false,
+                    icon = { Icon(Icons.Default.Close, contentDescription = "")} ,
+                    onClick = {
+                        Auth.logout()
+                        navController.navigate("LoginPerfil")
+                    }
+                )
 
                 HorizontalDivider()
+
+                Text(text = "Menu do App de Livros", modifier = Modifier.padding(20.dp),fontWeight = FontWeight.Bold)
+
 
 
                 NavigationDrawerItem(
@@ -85,6 +108,7 @@ fun ListaLivro(navController: NavController) {
                     selected = false,
                     onClick = {navController.navigate("CadastroLivros")}
                 )
+
 
             }
         }
